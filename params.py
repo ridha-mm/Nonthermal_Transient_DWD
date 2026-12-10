@@ -1,8 +1,9 @@
 # This is the dictionary to get the parameters.
 # If you want the Pulsar Period you call P["P_NS"]
-#
-#
-me_c2_erg = 9.1093837e-28 * (2.99792458e10)**2 # Convert energy of the electron.
+
+from constants import *
+
+me_c2_erg = m_e * (c_val)**2 # Convert energy of the electron.
 
 P = dict(
     # --- ejecta geometry ---
@@ -11,7 +12,7 @@ P = dict(
 
     # --- central neutron star ---
     P_NS=1.0e-3,
-    B_NS=1.0e12,
+    B_NS=1.0e14,
     I_NS=1.0e45,
     R_NS=1.0e6,
     mu=1.0,
@@ -19,8 +20,8 @@ P = dict(
 
     # --- particle injection ---
     gamma_min=100,      
-    gamma_max=1e7,     
-    eta_nth=1.0, gamma=2,
+    gamma_max=1e5,     
+    eta_nth=1.0, gamma=1.5,
     # Emin=8.0e-6, Emax=0.8,
 
     # --- numerical ---

@@ -1,22 +1,23 @@
 # These are quantities that where derived from the "free" parameters. 
 import numpy as np
+from constants import *
 
 def derived(P):
     """Quantities fixed by the parameters."""
     n, mu, m, g = P["n"], P["mu"], P["m"], P["gamma"]
     D = {}
-    D["beta"] = 2 * 4.80320471e-10**4 * P["sin2chi"] / (3 * 9.1093837e-28**4 * 2.99792458e10**7)
-    D["alpha"] = 3 * 4.80320471e-10 / (4 * np.pi * 9.1093837e-28**3 * 2.99792458e10**5)
-    D["a"] = n * (1 + 2 * mu) - 1
+    D["beta"] = 2 * e_cgs**4 * P["sin2chi"] / (3 * m_e**4 * c_val**7)
+    D["alpha"] = 3 * e_cgs / (4 * np.pi * m_e**3 * c_val**5)
+    D["a"] = n * (1 + (2 * mu)) - 1
     D["Rs0"] = P["v_star0"] * P["t_star"] / n
-    D["bst"] = P["v_star0"] / 2.99792458e10
+    D["bst"] = P["v_star0"] / c_val
 
     D["k"] = 2.0
-    D["L0"] = 8 * np.pi**4 * P["B_NS"]**2 * P["R_NS"]**6 / (3 * 2.99792458e10**3 * P["P_NS"]**4)
-    D["tq"] = 3 * P["I_NS"] * 2.99792458e10**3 * P["P_NS"]**2 / (4 * np.pi**2 * P["B_NS"]**2 * P["R_NS"]**6)
+    D["L0"] = 8 * np.pi**4 * P["B_NS"]**2 * P["R_NS"]**6 / (3 * c_val**3 * P["P_NS"]**4)
+    D["tq"] = 3 * P["I_NS"] * c_val**3 * P["P_NS"]**2 / (4 * np.pi**2 * P["B_NS"]**2 * P["R_NS"]**6)
 
     D["B0"] = P["B_NS"] * (P["R_NS"] / D["Rs0"])**mu
-    D["B0_poynting_xcheck"] = np.sqrt(D["L0"] / (2.99792458e10 * D["Rs0"]**2))
+    D["B0_poynting_xcheck"] = np.sqrt(D["L0"] / (c_val * D["Rs0"]**2))
 
     D["c0"] = D["beta"] * D["B0"]**2 * P["t_star"]
 

@@ -1,5 +1,6 @@
 
 import numpy as np
+from numpy import trapezoid
 
 def B_ejecta(th, P, D):
     return D["B0"] * th**(-P["mu"] * P["n"])
@@ -52,7 +53,7 @@ def N_of_E(E, th, P, D, nu=800):
         Ei = thi**(-n) / u
         Q0 = D["q0"] * (1.0 + ts * thi / tq)**(-k)
         f = (thi**(a + 1) / c0) * ts * Q0 * Ei**(-g) * thi**(-n) * (1.0 / (u * e_[:, None]))**2
-        val[good] = np.trapz(f * u, np.log(u), axis=1)
+        val[good] = trapezoid(f * u, np.log(u), axis=1)
     N[ok] = val * th**n
     return N
 

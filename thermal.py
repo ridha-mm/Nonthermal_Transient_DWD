@@ -2,6 +2,7 @@
 import numpy as np
 from scipy.integrate import solve_ivp, quad
 from params import BANDS
+from constants import *
 
 def thermal_and_check(th, Lnth, P, D):
     n = P["n"]; ts = P["t_star"]
@@ -20,13 +21,13 @@ def thermal_and_check(th, Lnth, P, D):
                     rtol=1e-8, atol=1e-16)
     Eth = sol.y[0] * Escale
     Rs = D["Rs0"] * th**n
-    Lth = 2.99792458e10 * Eth / (Rs * (1 + tau(th)))
+    Lth = c_val * Eth / (Rs * (1 + tau(th)))
     return Eth, Lth, tau(th)
 
 
 def thermal_temperature(Lth_out, Rs):
     Lth_out = np.maximum(Lth_out, 0.0)
-    return (Lth_out / (4 * np.pi * Rs**2 * 5.6703744e-5 + 1e-300))**0.25
+    return (Lth_out / (4 * np.pi * Rs**2 * sigma_SB + 1e-300))**0.25
 
 
 def planck_band_fraction(x1, x2):
@@ -45,7 +46,7 @@ def thermal_band_luminosities(th, Lth, Rs, P):
             continue
         kT = 1.380649e-16 * Teff[j]
         for b, (_, e1, e2, _) in enumerate(BANDS):
-            x1 = e1 * 1.602176634e-12 / kT
-            x2 = e2 * 1.602176634e-12 / kT
+            x1 = e1 * eV / kT
+            x2 = e2 * eV / kT
             Lth_band[b, j] = Lth[j] * planck_band_fraction(x1, x2)
     return Lth_band, Teff
